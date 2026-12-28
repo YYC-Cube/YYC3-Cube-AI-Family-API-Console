@@ -1,0 +1,16 @@
+# ============================================================
+# YYC3 AI Family — 人从众曌众从人
+# @Module : pnpm-workspace.yaml
+# ============================================================
+
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  '@parcel/watcher': set this to true or false
+  '@swc/core': set this to true or false
+  msw: set this to true or false
+
+# pnpm 11: 允许构建脚本的依赖清单
+onlyBuiltDependencies: "['msw','esbuild','sharp','@parcel/watcher','@swc/core']"
