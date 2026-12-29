@@ -28,14 +28,6 @@ jobs:
           node-version: "22"
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # 跨 Job 复用 pnpm store（五高·高性能：避免重复下载）
-      # actions/cache 未建 Gitea 镜像，NAS runner 克隆不稳定：只在 GitHub 侧启用
-      - uses: actions/cache@v4
-        if: github.server_url == 'https://github.com'
-        with:
-          path: ~/.pnpm-store
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-
   typecheck:
     name: "🔍 TypeScript · strict"
     runs-on: ubuntu-latest
