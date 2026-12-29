@@ -1,0 +1,3 @@
+# 依赖更新统一走 Gitea 侧 Renovate（两地远端模型 §5.1）；本文件显式清空 Dependabot 版本更新
+version: 2
+updates: []
