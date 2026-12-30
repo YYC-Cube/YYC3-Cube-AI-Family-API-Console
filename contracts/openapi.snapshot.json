@@ -1,7 +1,7 @@
 {
-  "frozenAt": "2026-09-23T22:11:11.454Z",
+  "frozenAt": "2026-12-29T06:20:22.124Z",
   "apiVersion": "2.0.0",
-  "hash": "4c79cb81efaf29fa4307d078ad104b90d0397fac116b11b0f087f8c4c074ec28",
+  "hash": "06fbdb417534aa0e06b5dbfe8e613cb4beb577a9d40a16ea0379a3253f4120f6",
   "spec": {
     "openapi": "3.1.0",
     "info": {
@@ -23,6 +23,287 @@
       "/v1/chat/completions": {
         "post": {
           "operationId": "chat_completion_v1_chat_completions_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/agent/execute": {
+        "post": {
+          "operationId": "execute_agent_v1_agent_execute_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/agent/tasks": {
+        "post": {
+          "operationId": "create_agent_task_v1_agent_tasks_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "201": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/agent/tasks/{trace_id}": {
+        "get": {
+          "operationId": "get_agent_task_v1_agent_tasks__trace_id__get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/agent/tasks/claim": {
+        "post": {
+          "operationId": "claim_agent_task_v1_admin_agent_tasks_claim_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/agent/tasks/{task_id}/heartbeat": {
+        "post": {
+          "operationId": "heartbeat_agent_task_v1_admin_agent_tasks__task_id__heartbeat_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/agent/tasks/{task_id}/result": {
+        "post": {
+          "operationId": "report_agent_result_v1_admin_agent_tasks__task_id__result_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/agent/tasks/{task_id}/failure": {
+        "post": {
+          "operationId": "report_agent_failure_v1_admin_agent_tasks__task_id__failure_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/a2a/agents": {
+        "get": {
+          "operationId": "list_agents_v1_a2a_agents_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/a2a/agents/register": {
+        "post": {
+          "operationId": "register_agent_v1_admin_a2a_agents_register_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/a2a/agents/{agent_id}/heartbeat": {
+        "post": {
+          "operationId": "agent_heartbeat_v1_admin_a2a_agents__agent_id__heartbeat_post",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/a2a/agents": {
+        "get": {
+          "operationId": "admin_list_agents_v1_admin_a2a_agents_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/a2a/agents/{agent_id}": {
+        "patch": {
+          "operationId": "admin_update_agent_v1_admin_a2a_agents__agent_id__patch",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "delete": {
+          "operationId": "admin_unregister_agent_v1_admin_a2a_agents__agent_id__delete",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/agent/a2a/tasks": {
+        "post": {
+          "operationId": "submit_a2a_task_v1_agent_a2a_tasks_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "202": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/agent/a2a/tasks/sync": {
+        "post": {
+          "operationId": "submit_a2a_task_sync_v1_agent_a2a_tasks_sync_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/agent/a2a/orchestrate": {
+        "post": {
+          "operationId": "orchestrate_a2a_tasks_v1_agent_a2a_orchestrate_post",
           "requestBody": ["application/json"],
           "responses": {
             "200": {
@@ -547,6 +828,36 @@
           }
         }
       },
+      "/v1/rag/ops": {
+        "post": {
+          "operationId": "ops_search_v1_rag_ops_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "$ref": "#/components/schemas/OpsSearchResponse"
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/rag/ops/reindex": {
+        "post": {
+          "operationId": "ops_reindex_v1_rag_ops_reindex_post",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            }
+          }
+        }
+      },
       "/v1/embeddings": {
         "post": {
           "operationId": "embeddings_v1_embeddings_post",
@@ -765,6 +1076,380 @@
             "200": {
               "text/html": {
                 "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/upstreams": {
+        "get": {
+          "operationId": "upstreams_list_v1_admin_upstreams_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            }
+          }
+        },
+        "post": {
+          "operationId": "upstreams_create_v1_admin_upstreams_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/upstreams/{name}": {
+        "put": {
+          "operationId": "upstreams_update_v1_admin_upstreams__name__put",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "delete": {
+          "operationId": "upstreams_delete_v1_admin_upstreams__name__delete",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/models": {
+        "get": {
+          "operationId": "list_models_registry_v1_models_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "post": {
+          "operationId": "register_model_registry_v1_models_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "201": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/models/{model_id}": {
+        "get": {
+          "operationId": "get_model_registry_v1_models__model_id__get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "patch": {
+          "operationId": "update_model_registry_v1_models__model_id__patch",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "delete": {
+          "operationId": "deregister_model_registry_v1_models__model_id__delete",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/models/{model_id}/versions": {
+        "get": {
+          "operationId": "list_versions_registry_v1_models__model_id__versions_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/models/{model_id}/rollback": {
+        "post": {
+          "operationId": "rollback_model_registry_v1_models__model_id__rollback_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/canary/{alias}": {
+        "put": {
+          "operationId": "canary_set_registry_v1_canary__alias__put",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "get": {
+          "operationId": "canary_get_registry_v1_canary__alias__get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "delete": {
+          "operationId": "canary_delete_registry_v1_canary__alias__delete",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/models/{model_id}/heartbeat": {
+        "post": {
+          "operationId": "heartbeat_registry_v1_models__model_id__heartbeat_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/models/{model_id}/health": {
+        "get": {
+          "operationId": "get_health_registry_v1_models__model_id__health_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/aliases": {
+        "get": {
+          "operationId": "list_aliases_registry_v1_aliases_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/aliases/{alias}": {
+        "put": {
+          "operationId": "set_alias_registry_v1_aliases__alias__put",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        },
+        "delete": {
+          "operationId": "delete_alias_registry_v1_aliases__alias__delete",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/models/{model_id}/drain": {
+        "post": {
+          "operationId": "drain_model_registry_v1_models__model_id__drain_post",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/events": {
+        "get": {
+          "operationId": "events_stream_registry_v1_events_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/manifests/{manifest_hash}": {
+        "get": {
+          "operationId": "get_manifest_registry_v1_manifests__manifest_hash__get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/registry/v1/audit": {
+        "get": {
+          "operationId": "list_audit_registry_v1_audit_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
               }
             }
           }
@@ -1066,23 +1751,128 @@
             }
           }
         }
+      },
+      "/v1/admin/usage/summary": {
+        "get": {
+          "operationId": "admin_usage_summary_v1_admin_usage_summary_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/pricing/task-types": {
+        "get": {
+          "operationId": "admin_pricing_task_types_v1_admin_pricing_task_types_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/pricing/task-types/{task_type}": {
+        "put": {
+          "operationId": "admin_pricing_task_type_upsert_v1_admin_pricing_task_types__task_type__put",
+          "requestBody": ["application/json"],
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/logs": {
+        "get": {
+          "operationId": "get_logs_v1_logs_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/usage/timeline": {
+        "get": {
+          "operationId": "get_usage_timeline_v1_usage_timeline_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
+      },
+      "/v1/admin/alerts": {
+        "get": {
+          "operationId": "admin_alerts_v1_admin_alerts_get",
+          "responses": {
+            "200": {
+              "application/json": {
+                "type": null
+              }
+            },
+            "422": {
+              "application/json": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          }
+        }
       }
     },
     "schemaNames": [
+      "A2AOrchestrationRequest",
+      "A2ASyncTaskRequest",
+      "A2ATaskRequest",
+      "AgentCardRequest",
+      "AgentExecuteRequest",
+      "AgentTaskCreate",
+      "AliasSetRequest",
       "Body_ocr_v1_ocr_post",
       "Body_report_video_result_v1_admin_video_tasks__task_id__result_post",
       "Body_transcriptions_v1_audio_transcriptions_post",
       "Body_upload_document_v1_documents_upload_post",
-      "ClaimRequest",
+      "CanarySetRequest",
       "CompletionRequest",
       "DocumentChunkResponse",
       "DocumentCreate",
       "DocumentResponse",
+      "DrainRequest",
       "EmbeddingRequest",
       "ErrorRecord",
       "FailureRequest",
       "HTTPValidationError",
-      "HeartbeatRequest",
       "KnowledgeBaseCreate",
       "KnowledgeBaseResponse",
       "KnowledgeBaseUpdate",
@@ -1091,17 +1881,29 @@
       "MCPToolsList",
       "Message",
       "ModelConfig",
+      "ModelRegisterRequest",
       "ModelStat",
+      "OpsSearchRequest",
+      "OpsSearchResponse",
       "PingResponse",
       "RerankRequest",
+      "ResultRequest",
+      "RollbackRequest",
       "SearchRequest",
       "SearchResponse",
       "SearchResult",
+      "TaskPriceRequest",
+      "UpstreamIn",
       "UsageSummary",
       "VKCreateRequest",
       "VKUpdateRequest",
       "ValidationError",
-      "VideoTaskCreate"
+      "VideoTaskCreate",
+      "app__api__agent__ClaimRequest",
+      "app__api__agent__HeartbeatRequest",
+      "app__api__model_registry__HeartbeatRequest",
+      "app__api__video_tasks__ClaimRequest",
+      "app__api__video_tasks__HeartbeatRequest"
     ]
   }
 }
