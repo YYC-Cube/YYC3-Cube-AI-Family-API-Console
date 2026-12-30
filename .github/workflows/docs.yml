@@ -35,7 +35,7 @@ jobs:
     if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
       # 1) Markdown 静态校验（标题层级、表格闭合、链接合法性）
       - name: Markdown lint
